@@ -1,5 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alignment, Fit, Layout, Rive, ViewModelInstance } from '@rive-app/canvas';
+import { Alignment, Fit, Layout, Rive, RuntimeLoader, ViewModelInstance } from '@rive-app/canvas';
+import riveWasmUrl from '@rive-app/canvas/rive.wasm?url';
+import riveFallbackWasmUrl from '@rive-app/canvas/rive_fallback.wasm?url';
+
+// Serve the pinned JS runtime and its matching WASM from the same deployment.
+RuntimeLoader.setWasmUrl(riveWasmUrl);
+RuntimeLoader.setWasmFallbackUrl(riveFallbackWasmUrl);
 
 const KEY_ROWS = ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBNÉÈÇÀ', '1234567890', '+-*/()ÊÙÔÎ'];
 export const GAME_KEYS = KEY_ROWS.join('').split('');
@@ -40,13 +46,14 @@ const RiveGameBoard: React.FC<BoardProps> = ({ text, tiles, keyboardVisible, rev
       src: ASSET_URL,
       canvas: element,
       artboard: 'Game Board',
-      stateMachines: 'Game',
+      stateMachine: 'Game',
       autoplay: true,
-      autoBind: true,
       layout: new Layout({ fit: Fit.Contain, alignment: Alignment.Center }),
       onLoad: () => {
         if (disposed) return;
-        const instance = rive.viewModelInstance;
+        // The exported default instance omits runtime trigger values. Creating
+        // an instance from the schema supplies them so the canvas can send input.
+        const instance = rive.viewModelByName('Game')?.instance();
         const triggers = [
           ...ACTIONS.map(action => ({ name: action, run: () => handlers.current.onAction(action) })),
           ...GAME_KEYS.map((key, index) => ({ name: `key${index}`, run: () => handlers.current.onKey(key) }))
@@ -55,6 +62,7 @@ const RiveGameBoard: React.FC<BoardProps> = ({ text, tiles, keyboardVisible, rev
           setFailed(true);
           return;
         }
+        rive.bindViewModelInstance(instance);
         triggers.forEach(({ name, run }) => {
           const trigger = instance.trigger(name);
           if (trigger) {

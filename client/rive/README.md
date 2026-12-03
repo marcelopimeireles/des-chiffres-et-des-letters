@@ -20,3 +20,9 @@ and the four standalone modes. During a round you can use the board's keyboard
 or focus the canvas and use a physical keyboard. The route loads
 `/animations/game-board.riv` by default. `VITE_RIVE_GAME_SRC` can supply
 an alternate export during development.
+
+The frontend serves the WASM binaries shipped with the pinned Canvas runtime
+instead of requesting them from a CDN. It binds a fresh instance of the `Game`
+view model: the exported default values do not include the keyboard and action
+trigger values required by the board. The browser regression test opens
+`/rive` and uses the primary canvas control on both desktop and touch profiles.
