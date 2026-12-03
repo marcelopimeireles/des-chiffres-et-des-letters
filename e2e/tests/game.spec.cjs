@@ -57,3 +57,27 @@ test('real API rejects reusing number tiles and accepts a valid expression', asy
   const valid=await request.post(base+'/numbers/validate',{data:{drawId,expression:String(n)}}); 
   expect((await valid.json()).valid).toBe(true);
 });
+
+test('the exported Rive board loads and its canvas opens a solo match', async ({page}) => {
+  // The board must work without third-party WASM hosting.
+  await page.route(/https:\/\/(?:unpkg\.com|cdn\.jsdelivr\.net)\//, route => route.abort());
+  await page.goto('/rive');
+  const board = page.locator('.rive-game canvas');
+  await expect(board).toBeVisible();
+  await expect(page.getByRole('status')).toHaveCount(0, {timeout: 15000});
+  await expect(page.getByRole('alert')).toHaveCount(0);
+
+  // The center of the primary control in the checked-in 600 × 774 Rive artboard.
+  const box = await board.boundingBox();
+  expect(box).not.toBeNull();
+  const position = {x: box.width * 160 / 600, y: box.height * 681 / 774};
+  if (test.info().project.use.hasTouch) {
+    await board.tap({position});
+  } else {
+    await board.click({position});
+  }
+  await expect(page).toHaveURL(/\/rive\/match$/);
+  await expect(board).toHaveAttribute('aria-label', /^Solo match\./);
+  await expect(page.getByRole('status')).toHaveCount(0, {timeout: 15000});
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});
