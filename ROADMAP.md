@@ -1,6 +1,6 @@
 # Roadmap — Des Chiffres et des Lettres
 
-> Atualizado em 23/11/2026. Planeamento incremental; os incrementos em branches de trabalho precisam de PR antes de entrar na master.
+> Atualizado em 04/12/2026. Planeamento incremental; os incrementos em branches de trabalho precisam de PR antes de entrar na master.
 >
 > **Objetivo:** transformar o protótipo React/TypeScript + Express num jogo web a solo,
 > com apresentação televisiva original, animações Rive, regras verificáveis,
@@ -19,7 +19,7 @@
 | Parser matemático seguro e motor de regras | ✅ Implementado | Números: +, −, ×, ÷; inteiros positivos, divisão exata e uso único das placas |
 | Sorteio de seis placas e solver | ✅ Implementado | 0–4 placas grandes e alvo 101–999; solver exato ou melhor aproximação |
 | Sorteio de letras interativo | 🟡 Em evolução | EN/PT-PT/FR, léxicos locais, prazo no servidor, pontos provisórios e solver; falta regras oficiais e persistência |
-| Integração Rive por máquina `Studio` / `intro, draw, success` | 🟡 Ponte de código | **Ainda não existe asset `.riv`** |
+| Tabuleiro Rive interativo | 🟡 Publicado, em revisão de UX | `game-board.riv` versionado; carregamento corrigido no [PR #43](https://github.com/marcelopimeireles/des-chiffres-et-des-letters/pull/43). O estúdio decorativo `studio.riv` é uma entrega separada. |
 | Duels / Final Words | 🟡 MVP jogável | Dois duelos validados no servidor e final 8×10 letras / 120s; regras provisórias |
 | Pontuação, progressão de partida, regras de tempo | 🟡 Em evolução | M4: nove etapas e placar, retoma após restart via snapshot local; DB partilhada pendente |
 | CI com testes e build do cliente | ✅ Implementado | Ampliar cobertura |
@@ -55,6 +55,15 @@ M4 + M5. Não antecipar multijogador nem contas para o MVP.
 
 **Aceitação:** o jogador consegue experimentar palavras e cálculos e submeter uma resposta sem digitar no teclado. Reorganizar peças não altera o sorteio, o cronómetro ou a pontuação. Este requisito é obrigatório para o MVP público.
 
+
+### P0 transversal — Composição de peças sem rolagem (M1/M2/M3/M4)
+
+A revisão de interface tem critérios próprios em [Diretrizes de interação do tabuleiro](docs/ROUND-INTERACTION-UX.md). O suporte atual à composição visual não encerra esta etapa.
+
+- [ ] Mostrar uma única bandeja de peças válidas, com uma instância interativa por peça e sem duplicação ao compor.
+- [ ] Retirar o teclado alfabético e distinguir a área **Monte sua palavra** da bandeja.
+- [ ] Distinguir a área **Monte seu cálculo** e oferecer apenas quatro teclas de operação: +, −, × e ÷.
+- [ ] Fazer a tela de jogo ocupar a altura visível do navegador, sem rolagem nem controles cortados, em desktop e celular.
 
 ### M1 — Estúdio e Rive [P0]
 
