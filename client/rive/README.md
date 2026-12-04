@@ -26,3 +26,9 @@ instead of requesting them from a CDN. It binds a fresh instance of the `Game`
 view model: the exported default values do not include the keyboard and action
 trigger values required by the board. The browser regression test opens
 `/rive` and uses the primary canvas control on both desktop and touch profiles.
+
+## Next board UX revision
+
+Follow the [round interaction guidelines](../../docs/ROUND-INTERACTION-UX.md)
+for the next change to the artboard or its HTML controls. The on-screen
+keyboard described above is the current implementation, not the target UX.
